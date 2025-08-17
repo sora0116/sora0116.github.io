@@ -1,0 +1,29 @@
+---
+import type { MarkdownInstance } from "astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+interface Frontmatter {
+	pageTitle: string;
+}
+
+const posts = Object.values(
+	import.meta.glob<MarkdownInstance<Frontmatter>>("./*.md", {
+		eager: true,
+	}),
+);
+---
+
+<BaseLayout pageTitle="Blog">
+	<h1>Blog</h1>
+	<h2>概要</h2>
+	<p>単発の記事とか適当なメモとかを置いておく場所です。</p>
+	<ul>
+		{
+			posts.map((post) => (
+				<li>
+					<a href={post.url}>{post.frontmatter.pageTitle}</a>
+				</li>
+			))
+		}
+	</ul>
+</BaseLayout>

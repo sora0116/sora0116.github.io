@@ -1,0 +1,115 @@
+$color-primary: #0017c1;
+
+:root {
+	font-family: "Noto Serif JP", sans-serif;
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 1.7;
+	letter-spacing: 2%;
+}
+
+body {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	min-height: 100vh;
+}
+
+header {
+	display: flex;
+	justify-content: space-between;
+	max-width: 768px;
+	width: 100%;
+	padding: 0 20px;
+
+	> a {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 10px;
+		text-decoration: none;
+		img {
+			height: 32px;
+		}
+		span {
+			font-size: 32px;
+			font-weight: 700;
+			color: $color-primary;
+			line-height: 1;
+		}
+	}
+
+	nav {
+		display: flex;
+		align-items: stretch;
+
+		a {
+			display: flex;
+			align-items: center;
+			padding: 0 20px;
+			font-size: 16px;
+			font-weight: 700;
+			line-height: 1;
+			letter-spacing: 2%;
+			text-decoration: none;
+
+			&:hover {
+				background-color: #eee;
+			}
+		}
+	}
+}
+
+hr {
+	border: 1px solid $color-primary;
+	width: 100%;
+}
+
+main {
+	flex-grow: 1;
+	max-width: 768px;
+	width: 100%;
+	padding: 20px;
+}
+
+footer {
+	display: flex;
+	justify-content: center;
+	gap: 20px;
+	max-width: 768px;
+	width: 100%;
+	margin-top: auto;
+	padding: 0 20px;
+}
+
+h1 {
+	font-size: 45px;
+	font-weight: 700;
+	line-height: 1.4;
+	letter-spacing: 0%;
+}
+h2 {
+	font-size: 32px;
+	font-weight: 700;
+	line-height: 1.5;
+	letter-spacing: 1%;
+}
+h3 {
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.5;
+	letter-spacing: 2%;
+}
+p {
+	text-indent: 1em;
+}
+$color-link-default: #00118f; // Blue-1000
+$color-link-visited: #8b008b; // Magenta-900
+a {
+	text-decoration: underline;
+	color: $color-link-default;
+}
+
+* {
+	// outline: solid 1px black;
+}

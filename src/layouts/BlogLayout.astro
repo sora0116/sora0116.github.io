@@ -1,0 +1,61 @@
+---
+import "../styles/reset.css";
+import "../styles/style.scss";
+const { frontmatter } = Astro.props;
+import { format } from "date-fns";
+const date = frontmatter.date as Date;
+const lastUpdated = (frontmatter.lastUpdated as Date) || date;
+const formattedDate = format(date, "yyyy-MM-dd");
+const formattedLastUpdated = format(lastUpdated, "yyyy-MM-dd");
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Sora - {frontmatter.pageTitle}</title>
+		<link rel="shortcut icon" href="/icon.svg" />
+	</head>
+	<body>
+		<header>
+			<a href="/">
+				<img src="/icon.svg" alt="S" />
+				<span>Sora</span>
+			</a>
+			<nav>
+				<a href="/">Home</a>
+				<a href="/blog">Blog</a>
+				<a href="/article">Article</a>
+			</nav>
+		</header>
+		<hr />
+		<main>
+			<div style="display:flex; justify-content: space-between;">
+				<span>posted: {formattedDate}</span>
+				<span>last update: {formattedLastUpdated}</span>
+			</div>
+			<h1>{frontmatter.pageTitle}</h1>
+			<slot />
+		</main>
+		<hr />
+		<footer>
+			<a href="https://github.com/sora0116" style="height: 1.7em;">
+				<img
+					src="/github-mark.svg"
+					alt="GitHub"
+					style="height: 1em; vertical-align: middle;"
+				/>
+				<span style="display: inline-block;">@sora0116</span>
+			</a>
+			<a href="https://x.com/sora_0116_cs">
+				<img
+					src="/x-logo.svg"
+					alt="X"
+					style="height: 1em; vertical-align: middle;"
+				/>
+				<span style="display: inline-block;">@sora_0116_cs</span>
+			</a>
+		</footer>
+	</body>
+</html>

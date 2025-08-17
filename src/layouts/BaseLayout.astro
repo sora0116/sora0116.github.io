@@ -1,6 +1,6 @@
 ---
 import "../styles/reset.css";
-import "../styles/style.css";
+import "../styles/style.scss";
 ---
 
 <!doctype html>
@@ -8,10 +8,43 @@ import "../styles/style.css";
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Document</title>
-		<link rel="shortcut icon" href="/public/icon.svg" />
+		<title>Sora - {Astro.props.pageTitle}</title>
+		<link rel="shortcut icon" href="/icon.svg" />
 	</head>
 	<body>
-		<slot />
+		<header>
+			<a href="/">
+				<img src="/icon.svg" alt="S" />
+				<span>Sora</span>
+			</a>
+			<nav>
+				<a href="/">Home</a>
+				<a href="/blog">Blog</a>
+				<a href="/article">Article</a>
+			</nav>
+		</header>
+		<hr />
+		<main>
+			<slot />
+		</main>
+		<hr />
+		<footer>
+			<a href="https://github.com/sora0116" style="height: 1.7em;">
+				<img
+					src="/github-mark.svg"
+					alt="GitHub"
+					style="height: 1em; vertical-align: middle;"
+				/>
+				<span style="display: inline-block;">@sora0116</span>
+			</a>
+			<a href="https://x.com/sora_0116_cs">
+				<img
+					src="/x-logo.svg"
+					alt="X"
+					style="height: 1em; vertical-align: middle;"
+				/>
+				<span style="display: inline-block;">@sora_0116_cs</span>
+			</a>
+		</footer>
 	</body>
 </html>

@@ -9,6 +9,8 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^5.7.12"
+    "astro": "^5.7.12",
+    "date-fns": "^4.1.0",
+    "sass": "^1.90.0"
   }
 }
